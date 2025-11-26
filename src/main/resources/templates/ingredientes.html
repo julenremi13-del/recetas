@@ -1,0 +1,61 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<div th:replace="fragments/general :: head"></div>
+<body>
+<div th:replace="fragments/general :: cabecera"></div>
+
+<div class="card shadow-lg p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Listado de Ingredientes</h2>
+        <a href="/ingredientes/crear" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Crear ingrediente
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Nombre</th>
+                <th scope="col" class="text-center">Editar</th>
+                <th scope="col" class="text-center">Eliminar</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="ingrediente : ${ingredientes}">
+                <th scope="row" class="fw-semibold" th:text="${ingrediente.idIngrediente}"></th>
+
+                <td th:text="${ingrediente.nombre}"></td>
+
+                <!-- BOTÓN EDITAR -->
+                <td class="text-center">
+                    <a th:href="|/ingredientes/actualizar?IdIngrediente=${ingrediente.idIngrediente}|"
+                       class="btn btn-warning btn-sm">
+                        <i class="bi bi-pencil-square"></i>
+                    </a>
+                </td>
+
+                <!-- BOTÓN ELIMINAR -->
+                <td class="text-center">
+                    <a th:href="|/ingredientes/borrar?IdIngrediente=${ingrediente.idIngrediente}|"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Seguro que deseas borrar este ingrediente?');">
+                        <i class="bi bi-trash-fill"></i>
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div th:replace="fragments/general :: pie"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+/* 🎨 Estilos generales */
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background-color: #fef3c7; /* Fondo crema */
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #1f2937; /* Texto gris oscuro */
+}
+
+/* 🔹 Navbar principal */
+.navbar {
+    background-color: #a27b5c !important; /* Marrón suave */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.custom-navbar {
+    background-color: #a27b5c !important; /* Marrón suave */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* 🔹 Logo */
+.navbar-brand img {
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand img:hover {
+    transform: scale(1.1);
+}
+
+/* 🔹 Enlaces del menú */
+.navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+    margin-right: 12px;
+    transition: color 0.2s ease-in-out;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: #fff;
+    text-decoration: underline;
+}
+
+/* 🔹 Nombre de la web centrado */
+.navbar .navbar-brand.fs-4 {
+    position: center;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+}
+
+/* 🔹 Botón de login */
+.navbar .btn {
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-weight: 500;
+    background-color: #d97706; /* Dorado */
+    color: #fff;
+    border: none;
+    transition: all 0.25s ease-in-out;
+}
+
+.navbar .btn:hover {
+    background-color: #fbbf24; /* Dorado más claro */
+    color: #1f2937;
+}
+
+/* 🔹 Contenido principal */
+main {
+    flex: 1;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+main h1 {
+    color: #a27b5c;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+main p {
+    color: #1f2937;
+    font-size: 1.1rem;
+}
+
+/* 🔹 Footer */
+footer {
+    background-color: #a27b5c;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 0.95rem;
+    margin-top: auto;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+}
+
+footer.bg-primary {
+    background-color: #a27b5c !important;
+}
+
+/* 🔹 Botones CRUD y formularios */
+.btn-crud {
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    border: none;
+}
+
+.btn-crud.add {
+    background-color: #d97706;
+    color: #fff;
+}
+
+.btn-crud.edit {
+    background-color: #fbbf24;
+    color: #1f2937;
+}
+
+.btn-crud.delete {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.btn-crud:hover {
+    opacity: 0.9;
+}
+
+/* 🔹 Tablas de datos (para recetas) */
+table {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    width: 100%;
+}
+
+table thead {
+    background-color: #a27b5c;
+    color: white;
+}
+
+table tbody tr:hover {
+    background-color: #fef3c7;
+}
+
+/* 🔹 Login form moderno */
+.form {
+  background-color: #fff;
+  display: block;
+  padding: 1rem;
+  max-width: 350px;
+  border-radius: 0.5rem;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  margin: 0 auto;
+}
+
+.form-title {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  text-align: center;
+  color: #000;
+}
+
+.input-container {
+  position: relative;
+}
+
+.input-container input, .form button {
+  outline: none;
+  border: 1px solid #e5e7eb;
+  margin: 8px 0;
+}
+
+.input-container input {
+  background-color: #fff;
+  padding: 1rem;
+  padding-right: 3rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  width: 300px;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.submit {
+  display: block;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  background-color: #a27b5c;
+  color: #ffffff;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  width: 100%;
+  border-radius: 0.5rem;
+  text-transform: uppercase;
+}
+
+.signup-link {
+  color: #6B7280;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.signup-link a {
+  text-decoration: underline;
+}
+
+/* Fondo exclusivo para la página de inicio */
+.hero-home {
+    background-image: url("/images/images.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Altura mínima para que la imagen se vea bien */
+    min-height: 60vh;
+
+    /* Opcional: oscurecer un poco la imagen para que el texto se lea */
+    background-color: rgba(0,0,0,0.25);
+    background-blend-mode: darken;
+
+    /* Espaciado */
+    padding: 80px 20px;
+    border-radius: 15px;
+}
+
+.hero-home h1,
+.hero-home p {
+    color: white !important;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+}
+
+
+/* === TARJETA TIEMPO (Glassmorphism) === */
+.weather-card {
+    width: 420px;
+    margin: 30px auto;
+    padding: 25px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.weather-card h2 {
+    color: #a27b5c;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.temperatures {
+    display: flex;
+    justify-content: space-around;
+}
+
+.temp-box {
+    padding: 15px;
+    width: 120px;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.temp-box i {
+    font-size: 30px;
+    margin-bottom: 8px;
+    color: #a27b5c;
+}
+
+.temp-box .label {
+    display: block;
+    font-weight: 600;
+    color: #444;
+}
+
+.temp-box .value {
+    display: block;
+    font-size: 22px;
+    margin-top: 5px;
+    font-weight: bold;
+    color: #333;
+}
+
+#weatherMap {
+    height: 350px;
+    width: 100%;
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+
+.section-title {
+    color: #a27b5c;
+    font-weight: 600;
+}
+
+/* ================================
+   🟫 TARJETAS DE RECETAS
+   ================================ */
+
+.recetas-destacadas h2 {
+    color: #a27b5c;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.cards-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+/* Tarjeta */
+.recipe-card {
+    width: 300px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.recipe-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+/* Imagen */
+.recipe-card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Contenido */
+.recipe-card-content {
+    padding: 15px;
+    text-align: center;
+}
+
+.recipe-card-title {
+    font-size: 1.3rem;
+    color: #a27b5c;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.recipe-card-text {
+    font-size: 0.95rem;
+    color: #444;
+    margin-bottom: 15px;
+}
+
+/* Botón */
+.recipe-card-btn {
+    display: inline-block;
+    background-color: #d97706;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.25s ease;
+}
+
+.recipe-card-btn:hover {
+    background-color: #fbbf24;
+    color: #1f2937;
+}
+
+/* ==========================================
+   🟫 CONTENEDOR ANCHO PARA RECETAS DESTACADAS
+   Coincide con el ancho de la imagen superior
+   ========================================== */
+
+.featured-recipes-full {
+    width: 100%;
+    max-width: 1400px;      /* ⬅ AJÚSTALO si tu imagen es más ancha o estrecha */
+    margin: 0 auto;
+    padding: 40px 60px;
+}
+
+/* Título */
+.featured-recipes-full .featured-title {
+    font-size: 2.5rem;
+    color: #a27b5c;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Fila que contiene las tarjetas */
+.cards-row {
+    display: flex;
+    justify-content: space-between;   /* ⬅ Alinea la 1ª y la 3ª con los bordes */
+    gap: 40px;                        /* ⬅ Espacio igualado entre tarjetas */
+}
+
+/* Tarjetas dentro de este layout */
+.cards-row .recipe-card {
+    flex: 1;                          /* ⬅ Ocupan el mismo ancho automáticamente */
+    max-width: 380px;                 /* ⬅ Para que no se estiren demasiado */
+}
+
+.cards-row {
+    margin-bottom: 50px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cards-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+
+/* 🔹 Responsive */
+@media (max-width: 992px) {
+    .navbar .navbar-brand.fs-4 {
+        position: static;
+        transform: none;
+        text-align: center;
+        pointer-events: auto;
+        margin: 10px 0;
+    }
+}

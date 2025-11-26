@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <div th:replace="fragments/general :: head"></div>
+</head>
+<body>
+
+<div th:replace="fragments/general :: cabecera"></div>
+
+<main class="container mt-4">
+
+  <h1>Brownie de chocolate</h1>
+
+  <img src="/images/brownie.jpg" class="img-fluid rounded mb-3" alt="Brownie de chocolate">
+
+  <h3>Descripción</h3>
+  <p>
+    Un brownie denso, húmedo y muy chocolatoso, perfecto para los amantes del chocolate.
+  </p>
+
+  <h3>Ingredientes</h3>
+  <ul>
+    <li>200 g de chocolate negro</li>
+    <li>150 g de mantequilla</li>
+    <li>150 g de azúcar</li>
+    <li>3 huevos</li>
+    <li>100 g de harina</li>
+    <li>1 pizca de sal</li>
+    <li>Nueces (opcional)</li>
+  </ul>
+
+  <h3>Pasos</h3>
+  <ol>
+    <li>Derretir el chocolate con la mantequilla al baño maría o en el microondas con cuidado.</li>
+    <li>Batir los huevos con el azúcar hasta que blanqueen ligeramente.</li>
+    <li>Agregar la mezcla de chocolate y mantequilla a los huevos, mezclando bien.</li>
+    <li>Incorporar la harina y la sal tamizadas, y las nueces si las usas.</li>
+    <li>Verter en un molde engrasado y hornear a 180ºC durante unos 20–25 minutos. El centro debe quedar jugoso.</li>
+  </ol>
+
+  <a href="/" class="btn btn-secondary mt-3">Volver al inicio</a>
+
+</main>
+
+<div th:replace="fragments/general :: pie"></div>
+
+</body>
+</html>

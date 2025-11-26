@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <div th:replace="fragments/general :: head"></div>
+</head>
+<body>
+
+<div th:replace="fragments/general :: cabecera"></div>
+
+<main class="container mt-4">
+
+  <h1>Tortilla de patata</h1>
+
+  <img src="/images/receta1.jpg" class="img-fluid rounded mb-3" alt="Tortilla de patata">
+
+  <h3>Descripción</h3>
+  <p>
+    La clásica tortilla de patata española: jugosa por dentro, dorada por fuera y perfecta para compartir en familia o con amigos.
+  </p>
+
+  <h3>Ingredientes</h3>
+  <ul>
+    <li>4–5 patatas medianas</li>
+    <li>1 cebolla (opcional)</li>
+    <li>5 huevos</li>
+    <li>Aceite de oliva</li>
+    <li>Sal</li>
+  </ul>
+
+  <h3>Pasos</h3>
+  <ol>
+    <li>Pelar y cortar las patatas en láminas finas. Picar la cebolla si la usas.</li>
+    <li>Freír las patatas (y la cebolla) en abundante aceite de oliva a fuego medio hasta que estén tiernas.</li>
+    <li>Escurrir bien el aceite y mezclar las patatas con los huevos batidos y la sal en un bol.</li>
+    <li>Calentar una sartén con un poco de aceite, verter la mezcla y cuajar a fuego medio-bajo.</li>
+    <li>Dar la vuelta a la tortilla con la ayuda de un plato y cocinar por el otro lado hasta que quede al punto deseado.</li>
+  </ol>
+
+  <a href="/" class="btn btn-secondary mt-3">Volver al inicio</a>
+
+</main>
+
+<div th:replace="fragments/general :: pie"></div>
+
+</body>
+</html>

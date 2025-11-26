@@ -1,0 +1,167 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <link th:href="@{/css/main.css}" rel="stylesheet"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+<div th:replace="fragments/general :: cabecera"></div>
+
+<main class="container py-5">
+
+    <div class="card shadow-lg p-4">
+        <h2 class="text-center mb-4" th:text="${receta.idReceta == null ? 'Crear Receta' : 'Actualizar Receta'}"></h2>
+
+        <form th:action="@{${receta.idReceta == null} ? '/recetas/crear' : '/recetas/actualizar'}"
+              method="post" th:object="${receta}">
+
+            <!-- INFORMACIÓN BÁSICA -->
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Título</label>
+                    <input type="text" class="form-control" th:field="*{titulo}">
+                    <div class="text-danger small" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Categoría</label>
+                    <select class="form-select" th:field="*{categoria}">
+                        <option value="Entrante">Entrante</option>
+                        <option value="Primero">Primero</option>
+                        <option value="Segundo">Segundo</option>
+                        <option value="Postre">Postre</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Descripción</label>
+                    <textarea class="form-control" rows="2" th:field="*{descripcion}"></textarea>
+                    <div class="text-danger small" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></div>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label fw-semibold">Pasos</label>
+                    <textarea class="form-control" rows="2" th:field="*{pasos}"></textarea>
+                    <div class="text-danger small" th:if="${#fields.hasErrors('pasos')}" th:errors="*{pasos}"></div>
+                </div>
+
+                <div class="col-md-4 mx-auto">
+                    <label class="form-label fw-semibold">Tiempo preparación (minutos)</label>
+                    <input type="number" class="form-control" th:field="*{tiempoPreparacion}">
+                    <div class="text-danger small" th:if="${#fields.hasErrors('tiempoPreparacion')}"
+                         th:errors="*{tiempoPreparacion}"></div>
+                </div>
+            </div>
+
+            <!-- INGREDIENTES -->
+            <hr class="my-4">
+
+            <h4 class="mb-3">Ingredientes</h4>
+
+            <!-- Lista de ingredientes (única lista) -->
+            <ul id="listaIngredientes" class="list-group mb-3">
+
+                <li class="list-group-item d-flex justify-content-between align-items-center"
+                    th:each="ri : ${receta.ingredientes}">
+                    <span th:text="${ri.ingrediente.nombre + ' - ' + ri.cantidad}"></span>
+
+                    <button class="btn btn-sm btn-danger" type="button" onclick="eliminarIngrediente(this)">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </button>
+
+                    <input type="hidden" name="ingredientesIds" th:value="${ri.ingrediente.idIngrediente}">
+                    <input type="hidden" name="cantidades" th:value="${ri.cantidad}">
+                </li>
+
+                <!-- Ingredientes tras error -->
+                <li class="list-group-item d-flex justify-content-between align-items-center"
+                    th:each="ri : ${ingredientesSeleccionados}">
+                    <span th:text="${ri.ingrediente.nombre + ' - ' + ri.cantidad}"></span>
+
+                    <button class="btn btn-sm btn-danger" type="button" onclick="eliminarIngrediente(this)">
+                        Eliminar
+                    </button>
+
+                    <input type="hidden" name="ingredientesIds" th:value="${ri.ingrediente.idIngrediente}">
+                    <input type="hidden" name="cantidades" th:value="${ri.cantidad}">
+                </li>
+
+            </ul>
+
+            <!-- AÑADIR INGREDIENTE -->
+            <div class="card p-3 mb-3">
+                <h5 class="fw-semibold">Añadir ingrediente</h5>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Ingrediente</label>
+                        <select id="ingredienteSelect" class="form-select">
+                            <option value="">-- Seleccionar --</option>
+                            <option th:each="ing : ${ingredientesDisponibles}"
+                                    th:value="${ing.idIngrediente}"
+                                    th:text="${ing.nombre}"></option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Cantidad</label>
+                        <input type="text" id="cantidadInput" class="form-control" placeholder="Ej: 200 gramos">
+                    </div>
+
+                    <div class="col-12 text-end">
+                        <button type="button" class="btn btn-primary" onclick="agregarIngrediente()">
+                            + Añadir
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ID receta -->
+            <input type="hidden" th:field="*{idReceta}"/>
+
+            <!-- BOTONES -->
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success px-5" th:text="${botonEnviar}"></button>
+                <button type="reset" class="btn btn-secondary px-5 ms-2">Limpiar</button>
+            </div>
+
+        </form>
+    </div>
+</main>
+
+<script>
+    function agregarIngrediente() {
+        const select = document.getElementById("ingredienteSelect");
+        const cantidad = document.getElementById("cantidadInput").value;
+        const lista = document.getElementById("listaIngredientes");
+
+        if (!select.value || !cantidad.trim()) {
+            alert("Selecciona un ingrediente y una cantidad.");
+            return;
+        }
+
+        const li = document.createElement("li");
+        li.className = "list-group-item d-flex justify-content-between align-items-center";
+        li.innerHTML = `
+            <span>${select.options[select.selectedIndex].text} - ${cantidad}</span>
+            <button type="button" class="btn btn-danger btn-sm" onclick="eliminarIngrediente(this)">Eliminar</button>
+            <input type="hidden" name="ingredientesIds" value="${select.value}">
+            <input type="hidden" name="cantidades" value="${cantidad}">
+        `;
+
+        lista.appendChild(li);
+        select.value = "";
+        document.getElementById("cantidadInput").value = "";
+    }
+
+    function eliminarIngrediente(btn) {
+        btn.closest("li").remove();
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <div th:replace="fragments/general :: head"></div>
+</head>
+<body>
+
+<div th:replace="fragments/general :: cabecera"></div>
+
+<main class="container mt-4">
+
+  <h1>Gazpacho andaluz</h1>
+
+  <img src="/images/gazpacho.jpg" class="img-fluid rounded mb-3" alt="Gazpacho andaluz">
+
+  <h3>Descripción</h3>
+  <p>
+    Una sopa fría de tomate típica del verano, refrescante, ligera y llena de sabor mediterráneo.
+  </p>
+
+  <h3>Ingredientes</h3>
+  <ul>
+    <li>1 kg de tomates maduros</li>
+    <li>1/2 pepino</li>
+    <li>1/2 pimiento verde</li>
+    <li>1 diente de ajo pequeño</li>
+    <li>30 g de pan duro (opcional)</li>
+    <li>30 ml de vinagre de vino</li>
+    <li>50 ml de aceite de oliva virgen extra</li>
+    <li>Sal al gusto</li>
+  </ul>
+
+  <h3>Pasos</h3>
+  <ol>
+    <li>Lavar bien los tomates, el pimiento y el pepino. Pelar el pepino si lo prefieres.</li>
+    <li>Trocear las verduras y ponerlas en el vaso de la batidora junto con el ajo y el pan remojado si lo usas.</li>
+    <li>Triturar muy bien hasta obtener una crema fina.</li>
+    <li>Añadir el vinagre, la sal y, poco a poco, el aceite de oliva mientras sigues batiendo.</li>
+    <li>Pasar por un colador si quieres una textura aún más fina y dejar enfriar en la nevera antes de servir.</li>
+  </ol>
+
+  <a href="/" class="btn btn-secondary mt-3">Volver al inicio</a>
+
+</main>
+
+<div th:replace="fragments/general :: pie"></div>
+
+</body>
+</html>

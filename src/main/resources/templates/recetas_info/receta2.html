@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <div th:replace="fragments/general :: head"></div>
+</head>
+<body>
+
+<div th:replace="fragments/general :: cabecera"></div>
+
+<main class="container mt-4">
+
+  <h1>Pasta carbonara</h1>
+
+  <img src="/images/receta2.jpg" class="img-fluid rounded mb-3" alt="Pasta carbonara">
+
+  <h3>Descripción</h3>
+  <p>
+    Una carbonara clásica al estilo italiano, sin nata: cremosa gracias al huevo y al queso, con panceta crujiente.
+  </p>
+
+  <h3>Ingredientes</h3>
+  <ul>
+    <li>200 g de pasta (spaghetti o la que prefieras)</li>
+    <li>100 g de panceta o bacon</li>
+    <li>2 huevos</li>
+    <li>50 g de queso parmesano o pecorino rallado</li>
+    <li>Sal y pimienta negra</li>
+  </ul>
+
+  <h3>Pasos</h3>
+  <ol>
+    <li>Cocer la pasta en agua hirviendo con sal hasta que esté al dente.</li>
+    <li>Mientras, dorar la panceta en una sartén hasta que esté crujiente.</li>
+    <li>En un bol, batir los huevos con el queso rallado y una buena cantidad de pimienta negra.</li>
+    <li>Escurrir la pasta reservando un poco de agua de cocción.</li>
+    <li>Mezclar la pasta caliente con la panceta y retirar del fuego. Añadir la mezcla de huevo y queso removiendo rápido para que quede cremosa, añadiendo un poco de agua de cocción si hace falta.</li>
+  </ol>
+
+  <a href="/" class="btn btn-secondary mt-3">Volver al inicio</a>
+
+</main>
+
+<div th:replace="fragments/general :: pie"></div>
+
+</body>
+</html>

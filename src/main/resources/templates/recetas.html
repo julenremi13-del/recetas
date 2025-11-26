@@ -1,0 +1,83 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+<div th:replace="fragments/general :: head"></div>
+<body>
+<div th:replace="fragments/general :: cabecera"></div>
+
+<div class="card shadow-lg p-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="mb-0">Listado de Recetas</h2>
+        <a href="/recetas/crear" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Crear nueva receta
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-dark">
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Título</th>
+                <th scope="col">Descripción</th>
+                <th scope="col">Pasos</th>
+                <th scope="col">Tiempo</th>
+                <th scope="col">Categoría</th>
+                <th scope="col">Ingredientes</th>
+                <th scope="col" class="text-center">Editar</th>
+                <th scope="col" class="text-center">Eliminar</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="receta : ${recetas}">
+                <th scope="row" th:text="${receta.idReceta}"></th>
+                <td class="fw-semibold" th:text="${receta.titulo}"></td>
+                <td th:text="${receta.descripcion}"></td>
+                <td th:text="${receta.pasos}"></td>
+                <td>
+                    <span class="badge bg-primary" th:text="${receta.tiempoPreparacion + ' min'}"></span>
+                </td>
+                <td>
+                    <span class="badge bg-info text-dark" th:text="${receta.categoria}"></span>
+                </td>
+
+                <!-- INGREDIENTES BONITOS -->
+                <td>
+                    <ul class="list-unstyled mb-0">
+                        <li th:each="ri : ${receta.ingredientes}">
+                            <i class="bi bi-dot text-primary fs-5"></i>
+                            <span th:text="${ri.ingrediente.nombre + ' (' + ri.cantidad + ')'}"></span>
+                        </li>
+                    </ul>
+                </td>
+
+                <!-- BOTÓN EDITAR -->
+                <td class="text-center">
+                    <a th:href="|/recetas/actualizar?IdReceta=${receta.idReceta}|"
+                       class="btn btn-warning btn-sm">
+                        <i class="bi bi-pencil-square"></i>
+                    </a>
+                </td>
+
+                <!-- BOTÓN ELIMINAR -->
+                <td class="text-center">
+                    <a th:href="|/recetas/borrar?IdReceta=${receta.idReceta}|"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('¿Seguro que deseas borrar esta receta?');">
+                        <i class="bi bi-trash-fill"></i>
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<div th:replace="fragments/general :: pie"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

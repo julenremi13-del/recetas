@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <div th:replace="fragments/general :: head"></div>
+</head>
+<body>
+
+<div th:replace="fragments/general :: cabecera"></div>
+
+<main class="container mt-4">
+
+  <h1>Tarta de queso</h1>
+
+  <img src="/images/receta3.jpg" class="img-fluid rounded mb-3" alt="Tarta de queso">
+
+  <h3>Descripción</h3>
+  <p>
+    Una tarta de queso cremosa, con base de galleta y un toque tostado en la superficie. Ideal como postre o merienda.
+  </p>
+
+  <h3>Ingredientes</h3>
+  <ul>
+    <li>200 g de galletas tipo maría</li>
+    <li>80 g de mantequilla derretida</li>
+    <li>600 g de queso crema</li>
+    <li>200 ml de nata líquida</li>
+    <li>150 g de azúcar</li>
+    <li>3 huevos</li>
+    <li>1 cucharadita de esencia de vainilla (opcional)</li>
+  </ul>
+
+  <h3>Pasos</h3>
+  <ol>
+    <li>Triturar las galletas y mezclarlas con la mantequilla derretida. Forrar la base de un molde con la mezcla y presionar bien.</li>
+    <li>En un bol, batir el queso crema con el azúcar hasta que quede suave.</li>
+    <li>Añadir la nata, los huevos y la vainilla, mezclando hasta integrar todo.</li>
+    <li>Verter la mezcla sobre la base de galleta.</li>
+    <li>Hornear a 180ºC unos 40–50 minutos, hasta que el centro esté casi cuajado. Dejar enfriar y, si puedes, reposar en la nevera varias horas.</li>
+  </ol>
+
+  <a href="/" class="btn btn-secondary mt-3">Volver al inicio</a>
+
+</main>
+
+<div th:replace="fragments/general :: pie"></div>
+
+</body>
+</html>

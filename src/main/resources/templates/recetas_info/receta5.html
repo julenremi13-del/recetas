@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <div th:replace="fragments/general :: head"></div>
+</head>
+<body>
+
+<div th:replace="fragments/general :: cabecera"></div>
+
+<main class="container mt-4">
+
+  <h1>Hamburguesa casera</h1>
+
+  <img src="/images/hamburguesa.jpg" class="img-fluid rounded mb-3" alt="Hamburguesa casera">
+
+  <h3>Descripción</h3>
+  <p>
+    Una hamburguesa jugosa, hecha con carne picada aliñada y acompañada de tus toppings favoritos.
+  </p>
+
+  <h3>Ingredientes</h3>
+  <ul>
+    <li>400 g de carne picada (ternera o mezcla)</li>
+    <li>1 huevo (opcional para ligar)</li>
+    <li>1 diente de ajo picado</li>
+    <li>Pan rallado (si hace falta textura)</li>
+    <li>Sal y pimienta</li>
+    <li>4 panes de hamburguesa</li>
+    <li>Queso en lonchas, lechuga, tomate, cebolla, salsas...</li>
+  </ul>
+
+  <h3>Pasos</h3>
+  <ol>
+    <li>Mezclar la carne picada con el ajo, sal, pimienta y, si quieres, huevo y un poco de pan rallado.</li>
+    <li>Formar las hamburguesas intentando que tengan el mismo grosor.</li>
+    <li>Cocinar en una plancha o sartén con un poco de aceite, vuelta y vuelta, hasta el punto deseado.</li>
+    <li>Tostar ligeramente los panes.</li>
+    <li>Montar la hamburguesa con el queso, la lechuga, el tomate, la cebolla y las salsas al gusto.</li>
+  </ol>
+
+  <a href="/" class="btn btn-secondary mt-3">Volver al inicio</a>
+
+</main>
+
+<div th:replace="fragments/general :: pie"></div>
+
+</body>
+</html>
