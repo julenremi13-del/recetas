@@ -1,13 +1,13 @@
 En este README.md se explica paso a paso que es lo que tienes que hacer para visualizar el proyecto.
 Es un trabajo realizado con los siguientes tecnologías:
-- Backend
+- Backend:
 Java 17
 Spring Boot
 Spring MVC
 Spring Data JPA (Hibernate)
 Spring Security
 
-- Frontend
+- Frontend:
 Thymeleaf
 HTML5
 CSS
@@ -15,7 +15,7 @@ JavaScript
 Bootstrap 5
 Bootstrap Icons
 
-- Base de datos
+- Base de datos:
 MySQL
 ------------------------------------------------------------------------------------------------
 Características principales:
