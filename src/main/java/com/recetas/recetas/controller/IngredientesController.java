@@ -1,11 +1,9 @@
 package com.recetas.recetas.controller;
 
-
-import com.recetas.recetas.db.dao.IngredienteDAO;
 import com.recetas.recetas.db.model.Ingrediente;
+import com.recetas.recetas.db.service.IngredienteService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -14,22 +12,21 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
-import java.util.List;
-import java.util.Optional;
-
 @Controller
 @RequestMapping("/ingredientes")
 public class IngredientesController {
 
     @Autowired
-    private IngredienteDAO ingredienteDAO;
+    private IngredienteService ingredienteService;
 
+    // LISTAR
     @GetMapping({"", "/"})
     public String ingredientes(Model model) {
-        model.addAttribute("ingredientes", ingredienteDAO.findAll());
+        model.addAttribute("ingredientes", ingredienteService.listarTodos());
         return "ingredientes";
     }
 
+    // FORMULARIO CREAR
     @GetMapping("/crear")
     public String crearIngrediente(Model model) {
         model.addAttribute("ingrediente", new Ingrediente());
@@ -37,50 +34,54 @@ public class IngredientesController {
         return "ingredientes/crearIngrediente";
     }
 
+    // POST CREAR
     @PostMapping("/crear")
-    public String crearIngredienteEnviado(@Valid Ingrediente ingrediente, BindingResult bindingResult, Model model) {
+    public String crearIngredienteEnviado(
+            @Valid Ingrediente ingrediente,
+            BindingResult bindingResult,
+            Model model) {
+
         if (bindingResult.hasErrors()) {
             model.addAttribute("botonEnviar", "Crear Ingrediente");
             return "ingredientes/crearIngrediente";
         }
-        try {
-            ingredienteDAO.save(ingrediente);
-        } catch (DataIntegrityViolationException e) {
-            model.addAttribute("error", "El nombre ya existe");
-            return "ingredientes/crearIngrediente";
-        }
+
+        ingredienteService.guardar(ingrediente);
         return "redirect:/ingredientes";
     }
 
-    @GetMapping("/borrar")
-    public String borrarIngrediente(@RequestParam (name = "IdIngrediente") Integer id, Model model) {
-        ingredienteDAO.deleteById(id);
-        model.addAttribute("ingredientes", ingredienteDAO.findAll());
-        return "ingredientes";
-    }
-
+    // FORMULARIO ACTUALIZAR
     @GetMapping("/actualizar")
-    public String actualizarIngrediente(@RequestParam(name = "IdIngrediente") Integer id, Model model) {
-        Optional<Ingrediente> ingredienteOpt = ingredienteDAO.findById(id);
-        if (ingredienteOpt.isEmpty()){
-            return "redirect:/ingredientes";
-        }
+    public String actualizarIngrediente(@RequestParam("IdIngrediente") Integer id, Model model) {
+
+        Ingrediente ing = ingredienteService.buscarPorId(id);
+        if (ing == null) return "redirect:/ingredientes";
+
+        model.addAttribute("ingrediente", ing);
         model.addAttribute("botonEnviar", "Actualizar Ingrediente");
-        model.addAttribute("ingrediente", ingredienteOpt.get());
         return "ingredientes/crearIngrediente";
     }
 
+    // POST ACTUALIZAR
     @PostMapping("/actualizar")
-    public String actualizarIngredienteEnviado(@Valid Ingrediente ingrediente,
-                                               BindingResult bindingResult,
-                                               Model model) {
+    public String actualizarIngredienteEnviado(
+            @Valid Ingrediente ingrediente,
+            BindingResult bindingResult,
+            Model model) {
 
         if (bindingResult.hasErrors()) {
             model.addAttribute("botonEnviar", "Actualizar Ingrediente");
             return "ingredientes/crearIngrediente";
         }
 
-        ingredienteDAO.save(ingrediente);
+        ingredienteService.guardar(ingrediente);
+        return "redirect:/ingredientes";
+    }
+
+    // BORRAR
+    @GetMapping("/borrar")
+    public String borrarIngrediente(@RequestParam("IdIngrediente") Integer id) {
+        ingredienteService.borrar(id);
         return "redirect:/ingredientes";
     }
 }
